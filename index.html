@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year — Love</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Expressive Script, Typewriter Monospace, Geometric Numerals -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" type="image/jpeg" href="./img/logo.jpeg" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: {
+              DEFAULT: '#4A1215',
+              dark: '#3B0E11',
+              deeper: '#28080A',
+              soft: '#6A1E22',
+            },
+            cream: {
+              DEFAULT: '#F7E2CC',
+              light: '#FCF1E4',
+              dark: '#EBD0B3',
+            },
+          },
+          fontFamily: {
+            script: ['"Pinyon Script"', 'cursive'],
+            mono: ['"Courier Prime"', 'monospace'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base theme & desktop centered backdrop */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: #2c090b;
+      color: #4a1215;
+      font-family: 'Courier Prime', monospace;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise & warm bokeh background for desktop */
+    .bokeh-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(168, 56, 62, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(247, 226, 204, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 75% 18%, rgba(122, 30, 35, 0.35) 0%, transparent 45%),
+        linear-gradient(160deg, #3b0e11 0%, #4a1215 48%, #28080a 100%);
+    }
+
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.06;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Mobile-first 9:16 stage centered on desktop */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: #4a1215;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 500px) {
+      .app-shell {
+        padding: 20px 16px;
+      }
+      .phone-frame {
+        max-width: 420px;
+        height: min(860px, 94vh);
+        min-height: 680px;
+        border-radius: 28px;
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.55),
+          0 0 0 1px rgba(247, 226, 204, 0.14),
+          inset 0 0 60px rgba(0, 0, 0, 0.25);
+      }
+    }
+
+    /* Top Thermal Printer Slot */
+    .printer-slot {
+      position: relative;
+      z-index: 30;
+      width: 100%;
+      padding: 14px 20px 10px;
+      background: linear-gradient(180deg, #220608 0%, #3b0e11 100%);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .slot-mouth {
+      position: relative;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #0d0203 0%, #2a090b 75%, #5c1c20 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(247, 226, 204, 0.18);
+    }
+
+    /* Jagged Receipt Paper Card (top & bottom zigzag masks) */
+    .receipt-paper {
+      position: relative;
+      background-color: #f7e2cc;
+      background-image:
+        radial-gradient(rgba(74, 18, 21, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, #fcf1e4 0%, #f7e2cc 45%, #f0d7bd 100%);
+      background-size: 16px 16px, 100% 100%;
+      color: #4a1215;
+      box-shadow:
+        0 14px 30px rgba(24, 4, 6, 0.45),
+        0 2px 6px rgba(24, 4, 6, 0.25);
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.35));
+    }
+
+    .jagged-bottom::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 10px;
+      background: linear-gradient(-45deg, transparent 7px, #f0d7bd 0),
+                  linear-gradient(45deg, transparent 7px, #f0d7bd 0);
+      background-repeat: repeat-x;
+      background-size: 14px 10px;
+      background-position: left bottom;
+    }
+
+    .jagged-both::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -10px;
+      height: 10px;
+      background: linear-gradient(-135deg, transparent 7px, #fcf1e4 0),
+                  linear-gradient(135deg, transparent 7px, #fcf1e4 0);
+      background-repeat: repeat-x;
+      background-size: 14px 10px;
+      background-position: left top;
+    }
+
+    .jagged-both::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -10px;
+      height: 10px;
+      background: linear-gradient(-45deg, transparent 7px, #f0d7bd 0),
+                  linear-gradient(45deg, transparent 7px, #f0d7bd 0);
+      background-repeat: repeat-x;
+      background-size: 14px 10px;
+      background-position: left bottom;
+    }
+
+    /* Thermal printer slide-out animation */
+    @keyframes printSlideOut {
+      0% {
+        transform: translateY(-92%);
+        opacity: 0.4;
+      }
+      70% {
+        transform: translateY(2%);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0%);
+        opacity: 1;
+      }
+    }
+
+    .animate-print {
+      animation: printSlideOut 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth view transitions */
+    .view-panel {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.38s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .view-panel.active {
+      display: flex;
+      flex-direction: column;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Carousel slide & crossfade effects */
+    .carousel-media {
+      transition: opacity 0.32s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+
+    .carousel-exit-left {
+      opacity: 0 !important;
+      transform: translateX(-28px) scale(0.97) !important;
+    }
+
+    .carousel-exit-right {
+      opacity: 0 !important;
+      transform: translateX(28px) scale(0.97) !important;
+    }
+
+    .carousel-enter-prep-left {
+      opacity: 0 !important;
+      transform: translateX(28px) scale(1.02) !important;
+      transition: none !important;
+    }
+
+    .carousel-enter-prep-right {
+      opacity: 0 !important;
+      transform: translateX(-28px) scale(1.02) !important;
+      transition: none !important;
+    }
+
+    .carousel-caption-anim {
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    /* Tactile 3D-ish year tiles */
+    .year-tile {
+      background: linear-gradient(160deg, #fcf1e4 0%, #f2d8bc 100%);
+      color: #4a1215;
+      border-radius: 22px;
+      box-shadow:
+        0 8px 0 #28080a,
+        0 14px 24px rgba(0, 0, 0, 0.4),
+        inset 0 2px 0 rgba(255, 255, 255, 0.85);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .year-tile:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 10px 0 #28080a,
+        0 18px 28px rgba(0, 0, 0, 0.44),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .year-tile:active {
+      transform: translateY(5px);
+      box-shadow:
+        0 3px 0 #28080a,
+        0 6px 12px rgba(0, 0, 0, 0.35),
+        inset 0 2px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .year-tile-alt {
+      background: linear-gradient(160deg, #62191d 0%, #3b0e11 100%);
+      color: #f7e2cc;
+      box-shadow:
+        0 8px 0 #1f0507,
+        0 14px 24px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(247, 226, 204, 0.28);
+    }
+
+    .year-tile-alt:hover {
+      box-shadow:
+        0 10px 0 #1f0507,
+        0 18px 28px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(247, 226, 204, 0.34);
+    }
+
+    .year-tile-alt:active {
+      box-shadow:
+        0 3px 0 #1f0507,
+        0 6px 12px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(247, 226, 204, 0.2);
+    }
+
+    /* Spinning Vinyl / CD disc animation */
+    @keyframes spinDisc {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-spin {
+      animation: spinDisc 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+
+    /* Dashed receipt divider */
+    .receipt-dash {
+      border-top: 1.5px dashed rgba(74, 18, 21, 0.32);
+    }
+
+    /* Subtle scrollbar styling inside views */
+    .scroll-area {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .scroll-area::-webkit-scrollbar {
+      width: 4px;
+    }
+    .scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(247, 226, 204, 0.25);
+      border-radius: 999px;
+    }
+
+    .letter-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .letter-scroll::-webkit-scrollbar-thumb {
+      background: rgba(74, 18, 21, 0.28);
+      border-radius: 999px;
+    }
+
+    /* Barcode bars */
+    .barcode {
+      height: 36px;
+      background: repeating-linear-gradient(
+        90deg,
+        #3b0e11 0px,
+        #3b0e11 2px,
+        transparent 2px,
+        transparent 4px,
+        #3b0e11 4px,
+        #3b0e11 5px,
+        transparent 5px,
+        transparent 8px,
+        #3b0e11 8px,
+        #3b0e11 11px,
+        transparent 11px,
+        transparent 13px
+      );
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle ambient backdrop for desktop -->
+  <div class="bokeh-backdrop" aria-hidden="true"></div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <main class="phone-frame" aria-label="Interactive New Year Relationship Scrapbook">
+      <!-- Top Thermal Printer Slot -->
+      <header class="printer-slot">
+        <div class="flex items-center justify-between text-[10px] tracking-[0.22em] text-cream/60 uppercase mb-2 px-1">
+          <span>RECAP 2026</span>
+          <span id="slot-status">No. 2027-001</span>
+        </div>
+        <div class="slot-mouth" aria-hidden="true"></div>
+      </header>
+
+      <!-- Scrollable Viewport for Views -->
+      <div class="flex-1 scroll-area relative px-5 pb-20 pt-0">
+
+        <!-- VIEW 1: WELCOME RECEIPT COVER -->
+        <section id="view-cover" class="view-panel active pt-0 pb-6" aria-label="Welcome Receipt Cover">
+          <div class="animate-print w-full">
+            <article
+              id="cover-receipt"
+              class="receipt-paper jagged-bottom px-6 pt-8 pb-9 mx-auto text-center cursor-pointer transition-transform active:scale-[0.99]"
+              role="button"
+              tabindex="0"
+              aria-label="Open your New Year receipt love note"
+            >
+              <div class="flex items-center justify-between text-[10px] tracking-[0.18em] uppercase text-burgundy/70 mb-5">
+                <span id="cover-date">Jan 01, 2027 • 00:00</span>
+                <span id="cover-receipt-no">ORD #001</span>
+              </div>
+
+              <div class="receipt-dash mb-6"></div>
+
+              <p class="text-[11px] tracking-[0.28em] uppercase text-burgundy/65 mb-1">a printed keepsake for you</p>
+              <h1 class="font-script text-6xl sm:text-[64px] leading-[0.92] text-burgundy-dark my-3">
+                Happy<br />New Year
+              </h1>
+              <p id="cover-subtitle" class="font-display text-sm font-semibold tracking-[0.22em] uppercase text-burgundy/80 mt-2 mb-6">
+                2026 → 2027
+              </p>
+
+              <div class="receipt-dash mb-5"></div>
+
+              <div class="text-left text-[11px] space-y-1.5 text-burgundy/85 mb-6 px-1">
+                <div class="flex justify-between">
+                  <span>1x Another Year With You</span>
+                  <span class="font-bold">PRICELESS</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>∞ Late-Night Laughs</span>
+                  <span class="font-bold">INCLUDED</span>
+                </div>
+                <div class="flex justify-between">
+                  <span>1x Forever & Counting</span>
+                  <span class="font-bold">RENEWED</span>
+                </div>
+              </div>
+
+              <div class="receipt-dash mb-5"></div>
+
+              <div class="px-4 mb-2">
+                <div class="barcode w-full rounded-[2px]" aria-hidden="true"></div>
+              </div>
+              <p id="cover-names" class="text-[10px] tracking-[0.2em] uppercase text-burgundy/65 mb-6">
+                FOR YOU • FROM ME
+              </p>
+
+              <button
+                type="button"
+                id="btn-open-note"
+                class="w-full py-3 rounded-full bg-burgundy text-cream font-display text-xs font-semibold tracking-[0.2em] uppercase shadow-md hover:bg-burgundy-dark transition-colors"
+              >
+                Open Receipt
+              </button>
+
+              <div class="mt-6 flex justify-center" aria-hidden="true">
+                <svg class="w-7 h-7 text-burgundy" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.35 6.85L21.5 12l-7.15 3.15L12 22l-2.35-6.85L2.5 12l7.15-3.15L12 2z" />
+                </svg>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: OPENING LOVE NOTE -->
+        <section id="view-note" class="view-panel pt-8 pb-6" aria-label="Opening Love Note">
+          <div class="receipt-paper jagged-both px-6 py-8 text-center">
+            <p class="text-[10px] tracking-[0.26em] uppercase text-burgundy/65 mb-3">
+              Special Delivery
+            </p>
+            <h2 class="font-script text-5xl text-burgundy-dark leading-none mb-4">
+              To Zahra
+            </h2>
+            <div class="receipt-dash mb-5"></div>
+
+            <p id="opening-note-text" class="text-[13px] leading-[1.8] text-burgundy/90 whitespace-pre-line text-left mb-6"></p>
+
+            <div class="receipt-dash mb-6"></div>
+
+            <p id="opening-note-signoff" class="font-script text-3xl text-burgundy-dark mb-6">
+              always yours
+            </p>
+
+            <button
+              type="button"
+              id="btn-to-hub"
+              class="w-full py-3.5 rounded-full bg-burgundy text-cream font-display text-xs font-semibold tracking-[0.22em] uppercase shadow-lg hover:bg-burgundy-dark transition-colors flex items-center justify-center gap-2"
+            >
+              <span>Open Gifts Hub</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 3: GIFTS HUB -->
+        <section id="view-hub" class="view-panel pt-7 pb-6" aria-label="Gifts Hub">
+          <div class="text-center mb-7">
+            <p class="text-[10px] tracking-[0.3em] uppercase text-cream/70 mb-1">
+              — you'll be my heart and always —
+            </p>
+            <h2 class="font-script text-6xl text-cream leading-none">
+              Gifts
+            </h2>
+            <p class="text-[11px] text-cream/65 mt-2 tracking-wide">
+              Tap a year tile to unwrap your keepsake
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 px-1 mb-6" id="year-tiles-grid"></div>
+
+          <div class="text-center mt-2">
+            <button
+              type="button"
+              data-nav="view-cover"
+              class="text-[11px] tracking-[0.2em] uppercase text-cream/70 hover:text-cream underline underline-offset-4 transition-colors"
+            >
+              ← Replay Receipt Cover
+            </button>
+          </div>
+        </section>
+
+        <!-- VIEW 4: TILE 1 — WRAPPED -->
+        <section id="view-wrapped" class="view-panel pt-6 pb-6" aria-label="Wrapped Recap and Stats">
+          <div class="flex items-center justify-between mb-4">
+            <button
+              type="button"
+              data-nav="view-hub"
+              class="px-3.5 py-1.5 rounded-full bg-cream/15 text-cream text-[11px] tracking-[0.14em] uppercase hover:bg-cream/25 transition-colors"
+            >
+              ← Gifts
+            </button>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-cream/65">Tile 01 • Recap</span>
+          </div>
+
+          <div class="receipt-paper jagged-both px-5 py-7">
+            <div class="text-center mb-5">
+              <h2 class="font-script text-5xl text-burgundy-dark leading-none mb-1">Wrapped</h2>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-burgundy/70">
+                A Little Recap and Stats of Last Year
+              </p>
+            </div>
+
+            <div class="receipt-dash mb-5"></div>
+            <div id="wrapped-stats-grid" class="grid grid-cols-2 gap-3 mb-6"></div>
+            <div class="receipt-dash mb-5"></div>
+
+            <div class="text-center mb-3">
+              <p class="font-display text-xs font-bold tracking-[0.2em] uppercase text-burgundy">
+                Top Three Soundtrack
+              </p>
+            </div>
+            <div id="soundtrack-grid" class="grid grid-cols-3 gap-2.5"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: TILE 2 — HIGHLIGHTS -->
+        <section id="view-highlights" class="view-panel pt-6 pb-6" aria-label="Highlights Photo Carousel">
+          <div class="flex items-center justify-between mb-4">
+            <button
+              type="button"
+              data-nav="view-hub"
+              class="px-3.5 py-1.5 rounded-full bg-cream/15 text-cream text-[11px] tracking-[0.14em] uppercase hover:bg-cream/25 transition-colors"
+            >
+              ← Gifts
+            </button>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-cream/65">Tile 02 • Moments</span>
+          </div>
+
+          <div class="receipt-paper jagged-both px-5 py-7">
+            <div class="text-center mb-4">
+              <h2 class="font-script text-5xl text-burgundy-dark leading-none mb-1">Highlights</h2>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-burgundy/70">
+                Snapshots I Keep Coming Back To
+              </p>
+            </div>
+
+            <div id="polaroid-card" class="bg-[#fcf7f0] p-3 pb-5 rounded-md shadow-md border border-burgundy/10 relative">
+              <div id="carousel-media-wrap" class="carousel-media relative aspect-[4/3] w-full overflow-hidden rounded-sm bg-burgundy/10">
+                <div
+                  id="carousel-fallback"
+                  class="w-full h-full flex flex-col items-center justify-center p-5 text-center text-cream"
+                >
+                  <span id="carousel-motif" class="text-3xl mb-1.5">✦</span>
+                  <span class="text-[10px] tracking-[0.2em] uppercase opacity-75">Memory Snapshot</span>
+                </div>
+                <img
+                  id="carousel-img"
+                  src=""
+                  alt=""
+                  class="absolute inset-0 w-full h-full object-cover transition-opacity duration-300"
+                />
+                <button
+                  type="button"
+                  id="carousel-prev"
+                  aria-label="Previous highlight photo"
+                  class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-burgundy-dark/80 text-cream flex items-center justify-center hover:bg-burgundy-dark active:scale-90 transition-all shadow z-10"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  id="carousel-next"
+                  aria-label="Next highlight photo"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-burgundy-dark/80 text-cream flex items-center justify-center hover:bg-burgundy-dark active:scale-90 transition-all shadow z-10"
+                >
+                  ›
+                </button>
+              </div>
+
+              <div id="carousel-meta" class="carousel-caption-anim mt-3 text-center px-1">
+                <p id="carousel-date" class="text-[10px] tracking-[0.22em] uppercase text-burgundy/60 mb-1"></p>
+                <p id="carousel-caption" class="text-[12.5px] leading-snug text-burgundy-dark"></p>
+              </div>
+            </div>
+
+            <div id="carousel-dots" class="flex items-center justify-center gap-2 mt-5" aria-label="Slide pagination"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: TILE 3 — BUCKET LIST -->
+        <section id="view-bucket" class="view-panel pt-6 pb-6" aria-label="New Year Bucket List">
+          <div class="flex items-center justify-between mb-4">
+            <button
+              type="button"
+              data-nav="view-hub"
+              class="px-3.5 py-1.5 rounded-full bg-cream/15 text-cream text-[11px] tracking-[0.14em] uppercase hover:bg-cream/25 transition-colors"
+            >
+              ← Gifts
+            </button>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-cream/65">Tile 03 • Goals</span>
+          </div>
+
+          <div class="receipt-paper jagged-both px-5 py-7">
+            <div class="text-center mb-4">
+              <h2 class="font-script text-5xl text-burgundy-dark leading-none mb-1">Bucket list</h2>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-burgundy/70">
+                Our shared goals this New Year
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between text-[11px] bg-burgundy/10 rounded-full px-4 py-1.5 mb-4">
+              <span class="font-bold tracking-wider uppercase text-burgundy">Progress</span>
+              <span id="bucket-counter" class="font-display font-bold text-burgundy-dark">0 / 0 done</span>
+            </div>
+
+            <div class="receipt-dash mb-3"></div>
+            <ul id="bucket-list" class="divide-y divide-burgundy/15"></ul>
+          </div>
+        </section>
+
+        <!-- VIEW 7: TILE 4 — LETTER + MUSIC PLAYER -->
+        <section id="view-letter" class="view-panel pt-6 pb-6" aria-label="Music Player and Heartfelt Letter">
+          <div class="flex items-center justify-between mb-4">
+            <button
+              type="button"
+              data-nav="view-hub"
+              class="px-3.5 py-1.5 rounded-full bg-cream/15 text-cream text-[11px] tracking-[0.14em] uppercase hover:bg-cream/25 transition-colors"
+            >
+              ← Gifts
+            </button>
+            <span class="text-[10px] tracking-[0.24em] uppercase text-cream/65">Tile 04 • Letter</span>
+          </div>
+
+          <div class="text-center mb-3">
+            <p class="text-[10px] tracking-[0.24em] uppercase text-cream/75">
+              play the song and read the letter
+            </p>
+          </div>
+
+          <div class="relative mb-5 bg-[#2f0a0d] border border-cream/20 rounded-2xl p-4 shadow-xl flex items-center gap-4 overflow-hidden">
+            <div class="relative w-16 h-16 flex-shrink-0">
+              <div
+                id="vinyl-disc"
+                class="vinyl-spin w-16 h-16 rounded-full bg-[#150406] border-2 border-cream/20 flex items-center justify-center shadow-inner"
+                aria-hidden="true"
+              >
+                <div class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center">
+                  <div class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center bg-burgundy">
+                    <div class="w-3 h-3 rounded-full bg-cream"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <p id="player-title" class="font-display font-bold text-sm text-cream truncate">
+                Honeybee
+              </p>
+              <p id="player-artist" class="text-[11px] text-cream/65 truncate mb-2">
+                Olivia Rodrigo
+              </p>
+              <div class="w-full h-1.5 rounded-full bg-cream/15 overflow-hidden">
+                <div id="player-progress" class="h-full bg-cream w-0 transition-[width] duration-300"></div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="btn-play-toggle"
+              aria-label="Play song"
+              class="w-11 h-11 rounded-full bg-cream text-burgundy-dark flex items-center justify-center shadow-md hover:bg-cream-light active:scale-95 transition-all flex-shrink-0"
+            >
+              <svg id="icon-play" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <svg id="icon-pause" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+              </svg>
+            </button>
+          </div>
+
+          <audio id="bg-audio" loop preload="none"></audio>
+
+          <article class="receipt-paper jagged-both px-6 py-7">
+            <div class="flex items-start justify-between mb-3">
+              <div>
+                <p id="letter-date" class="text-[10px] tracking-[0.22em] uppercase text-burgundy/60"></p>
+                <h2 id="letter-salutation" class="font-script text-4xl text-burgundy-dark leading-tight mt-0.5">
+                  My Dearest,
+                </h2>
+              </div>
+              <div
+                class="w-11 h-12 rounded-sm border-2 border-dashed border-burgundy/45 flex flex-col items-center justify-center text-[8px] tracking-widest uppercase text-burgundy/75 rotate-3 flex-shrink-0"
+                aria-hidden="true"
+              >
+                <span class="text-sm leading-none mb-0.5">♥</span>
+                <span>2027</span>
+              </div>
+            </div>
+
+            <div class="receipt-dash mb-4"></div>
+            <div
+              id="letter-body"
+              class="letter-scroll max-h-[260px] overflow-y-auto pr-1.5 text-[12.5px] leading-[1.82] text-burgundy/90 whitespace-pre-line"
+            ></div>
+            <div class="receipt-dash mt-5 mb-4"></div>
+            <p id="letter-signoff" class="font-script text-3xl text-burgundy-dark text-right">
+              Forever yours,
+            </p>
+          </article>
+        </section>
+      </div>
+
+      <!-- Bottom Circular Star / Stamp Button -->
+      <div class="pointer-events-none absolute bottom-4 left-0 right-0 flex justify-center z-30">
+        <button
+          type="button"
+          id="btn-star-nav"
+          aria-label="Go to Gifts Hub or Return to Cover"
+          title="Home / Gifts Hub"
+          class="pointer-events-auto w-12 h-12 rounded-full bg-cream text-burgundy-dark border-2 border-burgundy-dark shadow-[0_6px_18px_rgba(0,0,0,0.45)] flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.35 6.85L21.5 12l-7.15 3.15L12 22l-2.35-6.85L2.5 12l7.15-3.15L12 2z" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // SITE_CONFIG: edit values below to personalize this microsite.
+    // audioUrl: leave empty ("") to use the built-in Web Audio API ambient chord loop.
+    const SITE_CONFIG = {
+      year: ['2', '0', '2', '7'],
+      previousYearLabel: '2026 → 2027',
+      dateStamp: 'JAN 1, 2027 • 00:00',
+      receiptNumber: 'ORD #2027-01',
+      recipientName: 'My Love',
+      senderName: 'Your Sleepyhead',
+
+      openingNote:
+        `Now that the clock has reset and the fireworks have faded,\nI wanted to print out a little piece of us to start the year with.\n\nThank you for being my favorite part of every ordinary day this past year — for the silly little moments, the endless smiles, and the way you always feel like home.\n\nNothing new on my wishlist this year.\nJust you, again and again.`,
+
+      openingSignoff: 'always yours',
+
+      tiles: [
+        { digitIndex: 0, label: 'Wrapped', target: 'view-wrapped', altStyle: false },
+        { digitIndex: 1, label: 'Highlights', target: 'view-highlights', altStyle: true },
+        { digitIndex: 2, label: 'Bucket list', target: 'view-bucket', altStyle: true },
+        { digitIndex: 3, label: 'Letter + Song', target: 'view-letter', altStyle: false },
+      ],
+
+      wrappedStats: [
+        { label: 'Been Together For', value: '365+ Days', sub: 'Still my favorite' },
+        { label: 'Best Core Memory', value: 'Midnight Ride', sub: 'Cold + Hug' },
+        { label: 'Word of the Year', value: 'Miss you', sub: 'Wherever you are' },
+        { label: 'Comfort Show', value: 'Late Talks', sub: 'Season 2026' },
+      ],
+
+      topSoundtrack: [
+        {
+          title: 'Honeybee',
+          artist: 'Olivia Rodrigo',
+          gradient: 'linear-gradient(135deg, #6a1e22 0%, #28080a 100%)',
+          cover: 'https://i.scdn.co/image/ab67616d0000b2735cf234eeb7a2edf44bf64a46',
+          symbol: '♪',
+        },
+        {
+          title: '18',
+          artist: 'One Direction',
+          gradient: 'linear-gradient(135deg, #c08552 0%, #5e2a1e 100%)',
+          cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfZ-xkN26Ou1F86wY3v_lmxcoSEht_lqINmhLUME6s-g&s=10',
+          symbol: '✦',
+        },
+        {
+          title: 'The art of Chasing You',
+          artist: 'Magnolia Celebration',
+          gradient: 'linear-gradient(135deg, #9a4b3d 0%, #4a1215 100%)',
+          cover: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7LsxqPur0x-9ShcybhGcYrusPJmARERW3pwcOT_ID_A&s=10',
+          symbol: '♡',
+        },
+      ],
+
+      highlights: [
+        {
+          date: 'January 2026',
+          caption: 'Waking up early for a beach sunrise and forgot about time',
+          photo: './img/us1.jpeg',
+          motif: 'hearts',
+        },
+        {
+          date: 'April 2026',
+          caption: 'A Year of Us : Sending all my ♡ to you',
+          photo: './img/us2.jpeg',
+          svgBg: ['#4a1215', '#a35d42', '#fcf1e4'],
+          motif: 'stars',
+        },
+        {
+          date: 'May 2026',
+          caption: 'Twenty years of you, somehow I still fall a little harder every day and always hoping you always feel how deeply you’re loved.',
+          photo: './img/us3.jpeg',
+          svgBg: ['#4a1215', '#a35d42', '#fcf1e4'],
+          motif: 'stars',
+        },
+        {
+          date: 'DECEMBER 2026',
+          caption: 'Last couple date of 2026 in matching maroon tones, Ending the year the exact same way I want to start the next: with you.',
+          photo: './img/us4.jpeg',
+          svgBg: ['#28080a', '#6a1e22', '#f0d7bd'],
+          motif: 'moon',
+        },
+      ],
+
+      bucketList: [
+        { id: 'b1', text: 'Take a spontaneous weekend road trip together' },
+        { id: 'b2', text: 'Go to the gym together' },
+        { id: 'b3', text: 'Save up and splurge on matching watches together' },
+        { id: 'b4', text: 'Land jobs that actually match our major' },
+        { id: 'b5', text: 'Write another New Year receipt for 2028' },
+      ],
+
+      song: {
+        title: 'Honeybee',
+        artist: 'Olivia Rodrigo',
+        audioUrl: './audio/honeybee.mpeg',
+      },
+
+      letter: {
+        date: 'JANUARY 01, 2027',
+        salutation: 'My Dearest,',
+        body:
+          `If I could keep one thing from this year and carry it gently into the next, it would be every small moment we shared when nobody else was watching.\n\nThank you for loving me with patience, for making hard days lighter, and for turning simple routines into memories I want to hold onto forever.\n\nI don't know every surprise 2027 has waiting for us, and honestly, I don't need to. As long as I get to walk through it holding your hand, I already know it's going to be wonderful.\n\nHere's to more laughs, more late-night snacks, more songs on repeat, and another year of choosing you.`,
+        signoff: 'Always & still yours',
+      },
+    };
+
+    function makeHighlightSVG({ svgBg, motif }) {
+      const [c1, c2, c3] = svgBg || ['#3b0e11', '#8a3236', '#f7e2cc'];
+      let art = '';
+      if (motif === 'hearts') {
+        art = `
+          <circle cx="200" cy="145" r="78" fill="${c3}" opacity="0.16"/>
+          <path d="M200 198 C160 165, 130 142, 130 112 C130 92, 147 78, 166 78 C181 78, 193 87, 200 98 C207 87, 219 78, 234 78 C253 78, 270 92, 270 112 C270 142, 240 165, 200 198Z" fill="${c3}" opacity="0.9"/>
+          <circle cx="95" cy="70" r="3" fill="${c3}" opacity="0.8"/>
+          <circle cx="315" cy="82" r="2.5" fill="${c3}" opacity="0.7"/>
+          <circle cx="285" cy="215" r="2" fill="${c3}" opacity="0.6"/>
+        `;
+      } else if (motif === 'stars') {
+        art = `
+          <path d="M200 55 L212 105 L262 117 L212 129 L200 179 L188 129 L138 117 L188 105 Z" fill="${c3}" opacity="0.92"/>
+          <circle cx="110" cy="85" r="4" fill="${c3}" opacity="0.75"/>
+          <circle cx="295" cy="175" r="5" fill="${c3}" opacity="0.7"/>
+          <path d="M0 240 Q200 185 400 240 L400 300 L0 300 Z" fill="${c1}" opacity="0.55"/>
+        `;
+      } else {
+        art = `
+          <circle cx="200" cy="128" r="58" fill="${c3}" opacity="0.9"/>
+          <circle cx="222" cy="116" r="50" fill="${c2}"/>
+          <path d="M112 72 L116 86 L130 90 L116 94 L112 108 L108 94 L94 90 L108 86 Z" fill="${c3}" opacity="0.85"/>
+          <path d="M292 162 L295 172 L305 175 L295 178 L292 188 L289 178 L279 175 L289 172 Z" fill="${c3}" opacity="0.8"/>
+          <path d="M0 245 Q120 215 240 245 T400 238 L400 300 L0 300 Z" fill="${c1}" opacity="0.65"/>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="300" fill="url(#g)"/>
+          ${art}
+        </svg>
+      `;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    let currentViewId = 'view-cover';
+    let currentSlide = 0;
+    let isCarouselAnimating = false;
+
+    function navigateTo(viewId) {
+      document.querySelectorAll('.view-panel').forEach((p) => {
+        p.classList.toggle('active', p.id === viewId);
+      });
+      currentViewId = viewId;
+
+      const scrollArea = document.querySelector('.scroll-area');
+      if (scrollArea) scrollArea.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function initContent() {
+      document.getElementById('cover-date').textContent = SITE_CONFIG.dateStamp;
+      document.getElementById('cover-receipt-no').textContent = SITE_CONFIG.receiptNumber;
+      document.getElementById('cover-subtitle').textContent = SITE_CONFIG.previousYearLabel;
+      document.getElementById('cover-names').textContent =
+        `FOR ${SITE_CONFIG.recipientName.toUpperCase()} • FROM ${SITE_CONFIG.senderName.toUpperCase()}`;
+
+      document.getElementById('opening-note-text').textContent = SITE_CONFIG.openingNote;
+      document.getElementById('opening-note-signoff').textContent = SITE_CONFIG.openingSignoff;
+
+      const tilesGrid = document.getElementById('year-tiles-grid');
+      tilesGrid.innerHTML = '';
+      SITE_CONFIG.tiles.forEach((tile) => {
+        const digit = SITE_CONFIG.year[tile.digitIndex] ?? '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `year-tile ${tile.altStyle ? 'year-tile-alt' : ''} aspect-square flex flex-col items-center justify-center p-4 focus:outline-none focus:ring-2 focus:ring-cream/60`;
+        btn.setAttribute('aria-label', `Open ${tile.label}`);
+        btn.innerHTML = `
+          <span class="font-display text-6xl font-bold leading-none mb-2">${digit}</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase opacity-75">${tile.label}</span>
+        `;
+        btn.addEventListener('click', () => navigateTo(tile.target));
+        tilesGrid.appendChild(btn);
+      });
+
+      const statsGrid = document.getElementById('wrapped-stats-grid');
+      statsGrid.innerHTML = '';
+      SITE_CONFIG.wrappedStats.forEach((s) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-xl border border-dashed border-burgundy/35 bg-cream-light/70 p-3 text-center';
+        card.innerHTML = `
+          <p class="text-[9px] tracking-[0.16em] uppercase text-burgundy/65 mb-1">${s.label}</p>
+          <p class="font-display font-bold text-sm text-burgundy-dark leading-tight">${s.value}</p>
+          <p class="text-[9.5px] text-burgundy/65 mt-0.5">${s.sub}</p>
+        `;
+        statsGrid.appendChild(card);
+      });
+
+      const soundGrid = document.getElementById('soundtrack-grid');
+      soundGrid.innerHTML = '';
+      SITE_CONFIG.topSoundtrack.forEach((track, idx) => {
+        const el = document.createElement('div');
+        el.className = 'text-center';
+        const hasCover = Boolean(track.cover && track.cover.trim());
+        el.innerHTML = `
+          <div
+            class="relative aspect-square rounded-lg shadow-md overflow-hidden flex items-center justify-center text-cream text-2xl mb-1.5"
+            style="background: ${track.gradient};"
+            role="img"
+            aria-label="Album cover for ${track.title} by ${track.artist}"
+          >
+            <span class="track-symbol select-none" ${hasCover ? 'style="display:none;"' : ''}>${track.symbol}</span>
+            ${
+              hasCover
+                ? `<img
+                    src="${track.cover}"
+                    alt=""
+                    class="absolute inset-0 w-full h-full object-cover"
+                    onload="this.previousElementSibling.style.display='none';"
+                    onerror="this.remove(); this.parentElement.querySelector('.track-symbol').style.display='';"
+                  />`
+                : ''
+            }
+          </div>
+          <p class="font-display font-bold text-[10px] text-burgundy-dark leading-tight truncate">${idx + 1}. ${track.title}</p>
+          <p class="text-[9px] text-burgundy/65 truncate">${track.artist}</p>
+        `;
+        soundGrid.appendChild(el);
+      });
+
+      renderSlide(0, 0, true);
+      renderBucketList();
+
+      document.getElementById('player-title').textContent = SITE_CONFIG.song.title;
+      document.getElementById('player-artist').textContent = SITE_CONFIG.song.artist;
+      document.getElementById('letter-date').textContent = SITE_CONFIG.letter.date;
+      document.getElementById('letter-salutation').textContent = SITE_CONFIG.letter.salutation;
+      document.getElementById('letter-body').textContent = SITE_CONFIG.letter.body;
+      document.getElementById('letter-signoff').textContent = SITE_CONFIG.letter.signoff;
+
+      if (SITE_CONFIG.song.audioUrl) {
+        document.getElementById('bg-audio').src = SITE_CONFIG.song.audioUrl;
+      }
+    }
+
+    function applySlideContent(index) {
+      const items = SITE_CONFIG.highlights;
+      currentSlide = (index + items.length) % items.length;
+      const item = items[currentSlide];
+
+      const img = document.getElementById('carousel-img');
+      const fallback = document.getElementById('carousel-fallback');
+      const motif = document.getElementById('carousel-motif');
+      const [bgStart, bgEnd] = item.svgBg || ['#3b0e11', '#8a3236'];
+
+      fallback.style.background = `linear-gradient(160deg, ${bgStart}, ${bgEnd})`;
+      motif.textContent = item.motif === 'hearts' ? '♥' : item.motif === 'moon' ? '☾' : '✦';
+
+      document.getElementById('carousel-date').textContent = item.date;
+      document.getElementById('carousel-caption').textContent = item.caption;
+      img.alt = item.alt || item.caption;
+
+      const photoSrc = (item.photo && item.photo.trim()) || makeHighlightSVG(item);
+      img.style.opacity = '0.25';
+      img.style.display = 'block';
+      fallback.style.display = 'flex';
+
+      img.onload = () => {
+        img.style.opacity = '1';
+        fallback.style.display = 'none';
+      };
+      img.onerror = () => {
+        const svgFallback = makeHighlightSVG(item);
+        if (img.src !== svgFallback) {
+          img.src = svgFallback;
+        } else {
+          img.style.display = 'none';
+          fallback.style.display = 'flex';
+        }
+      };
+      img.src = photoSrc;
+
+      const dotsContainer = document.getElementById('carousel-dots');
+      dotsContainer.innerHTML = '';
+      items.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Go to highlight ${i + 1}`);
+        dot.className = `h-2 rounded-full transition-all duration-300 ${
+          i === currentSlide ? 'w-6 bg-burgundy' : 'w-2 bg-burgundy/30 hover:bg-burgundy/55'
+        }`;
+        dot.addEventListener('click', () => {
+          if (i === currentSlide) return;
+          renderSlide(i, i > currentSlide ? 1 : -1);
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function renderSlide(index, direction = 1, instant = false) {
+      if (instant) {
+        applySlideContent(index);
+        return;
+      }
+      if (isCarouselAnimating) return;
+      isCarouselAnimating = true;
+
+      const wrap = document.getElementById('carousel-media-wrap');
+      const meta = document.getElementById('carousel-meta');
+      const exitClass = direction >= 0 ? 'carousel-exit-left' : 'carousel-exit-right';
+      const prepClass = direction >= 0 ? 'carousel-enter-prep-left' : 'carousel-enter-prep-right';
+
+      wrap.classList.add(exitClass);
+      meta.style.opacity = '0';
+      meta.style.transform = 'translateY(6px)';
+
+      setTimeout(() => {
+        applySlideContent(index);
+        wrap.classList.remove(exitClass);
+        wrap.classList.add(prepClass);
+        void wrap.offsetWidth;
+
+        wrap.classList.remove(prepClass);
+        meta.style.opacity = '1';
+        meta.style.transform = 'translateY(0)';
+
+        setTimeout(() => {
+          isCarouselAnimating = false;
+        }, 320);
+      }, 180);
+    }
+
+    function bindCarouselSwipe() {
+      const card = document.getElementById('polaroid-card');
+      if (!card) return;
+      let startX = 0;
+
+      card.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) startX = e.touches[0].clientX;
+      }, { passive: true });
+
+      card.addEventListener('touchend', (e) => {
+        const endX = e.changedTouches[0]?.clientX ?? startX;
+        const deltaX = endX - startX;
+        if (Math.abs(deltaX) > 40) {
+          if (deltaX < 0) renderSlide(currentSlide + 1, 1);
+          else renderSlide(currentSlide - 1, -1);
+        }
+      }, { passive: true });
+    }
+
+    const BUCKET_STORAGE_KEY = 'ny_receipt_bucket_state_v1';
+
+    function loadBucketState() {
+      try {
+        return JSON.parse(localStorage.getItem(BUCKET_STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveBucketState(state) {
+      try {
+        localStorage.setItem(BUCKET_STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function renderBucketList() {
+      const state = loadBucketState();
+      const listEl = document.getElementById('bucket-list');
+      listEl.innerHTML = '';
+
+      let doneCount = 0;
+      SITE_CONFIG.bucketList.forEach((item) => {
+        const status = state[item.id] || 'none';
+        if (status === 'done') doneCount++;
+
+        const li = document.createElement('li');
+        li.className = 'py-3 flex items-center justify-between gap-3';
+
+        const textClass =
+          status === 'done'
+            ? 'line-through text-burgundy/50'
+            : status === 'skip'
+              ? 'italic text-burgundy/45'
+              : 'text-burgundy-dark';
+
+        li.innerHTML = `
+          <span class="text-[12px] leading-snug flex-1 ${textClass}">${item.text}</span>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              type="button"
+              data-action="done"
+              data-id="${item.id}"
+              aria-label="Mark '${item.text}' as done"
+              class="w-7 h-7 rounded-full text-xs font-bold border transition-colors ${
+                status === 'done'
+                  ? 'bg-burgundy text-cream border-burgundy'
+                  : 'bg-transparent text-burgundy border-burgundy/35 hover:bg-burgundy/10'
+              }"
+            >
+              ✓
+            </button>
+            <button
+              type="button"
+              data-action="skip"
+              data-id="${item.id}"
+              aria-label="Mark '${item.text}' as maybe later"
+              class="w-7 h-7 rounded-full text-xs font-bold border transition-colors ${
+                status === 'skip'
+                  ? 'bg-burgundy/25 text-burgundy-dark border-burgundy/50'
+                  : 'bg-transparent text-burgundy/65 border-burgundy/30 hover:bg-burgundy/10'
+              }"
+            >
+              ✕
+            </button>
+          </div>
+        `;
+
+        li.querySelectorAll('button').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            const nextState = loadBucketState();
+            nextState[id] = nextState[id] === action ? 'none' : action;
+            saveBucketState(nextState);
+            renderBucketList();
+          });
+        });
+
+        listEl.appendChild(li);
+      });
+
+      document.getElementById('bucket-counter').textContent =
+        `${doneCount} / ${SITE_CONFIG.bucketList.length} done`;
+    }
+
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let progressTimer = null;
+    let progressPct = 0;
+
+    const chordProgressions = [
+      [261.63, 329.63, 392.0, 493.88],
+      [220.0, 261.63, 329.63, 392.0],
+      [174.61, 220.0, 261.63, 329.63],
+      [196.0, 246.94, 293.66, 392.0],
+    ];
+    let chordIndex = 0;
+
+    function playWarmChord() {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const freqs = chordProgressions[chordIndex % chordProgressions.length];
+      chordIndex++;
+
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.025 / (idx * 0.25 + 1), now + 0.35);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 2.5);
+      });
+    }
+
+    function setPlayingUI(playing) {
+      isPlaying = playing;
+      const disc = document.getElementById('vinyl-disc');
+      const iconPlay = document.getElementById('icon-play');
+      const iconPause = document.getElementById('icon-pause');
+      const btn = document.getElementById('btn-play-toggle');
+
+      disc.classList.toggle('playing', playing);
+      iconPlay.classList.toggle('hidden', playing);
+      iconPause.classList.toggle('hidden', !playing);
+      btn.setAttribute('aria-label', playing ? 'Pause song' : 'Play song');
+    }
+
+    function toggleAudio() {
+      const audioEl = document.getElementById('bg-audio');
+
+      if (isPlaying) {
+        if (SITE_CONFIG.song.audioUrl) audioEl.pause();
+        clearInterval(synthTimer);
+        clearInterval(progressTimer);
+        setPlayingUI(false);
+        return;
+      }
+
+      if (SITE_CONFIG.song.audioUrl) {
+        audioEl.play().catch(() => startSynthLoop());
+      } else {
+        startSynthLoop();
+      }
+
+      progressTimer = setInterval(() => {
+        progressPct = (progressPct + 1.5) % 100;
+        document.getElementById('player-progress').style.width = `${progressPct}%`;
+      }, 300);
+
+      setPlayingUI(true);
+    }
+
+    function startSynthLoop() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        playWarmChord();
+        clearInterval(synthTimer);
+        synthTimer = setInterval(playWarmChord, 2500);
+      } catch {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initContent();
+      bindCarouselSwipe();
+
+      document.getElementById('btn-open-note').addEventListener('click', (e) => {
+        e.stopPropagation();
+        navigateTo('view-note');
+      });
+      document.getElementById('cover-receipt').addEventListener('click', () => {
+        navigateTo('view-note');
+      });
+      document.getElementById('cover-receipt').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          navigateTo('view-note');
+        }
+      });
+
+      document.getElementById('btn-to-hub').addEventListener('click', () => navigateTo('view-hub'));
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
+      });
+
+      document.getElementById('carousel-prev').addEventListener('click', () => renderSlide(currentSlide - 1, -1));
+      document.getElementById('carousel-next').addEventListener('click', () => renderSlide(currentSlide + 1, 1));
+
+      document.getElementById('btn-play-toggle').addEventListener('click', toggleAudio);
+
+      document.getElementById('btn-star-nav').addEventListener('click', () => {
+        if (currentViewId === 'view-cover') navigateTo('view-note');
+        else if (currentViewId === 'view-hub') navigateTo('view-cover');
+        else navigateTo('view-hub');
+      });
+    });
+  </script>
+</body>
+</html>
